@@ -5,8 +5,6 @@
 :PROPERTIES:
 :HTML_CONTAINER_CLASS: contact
 :END:
-
-[[https://researchportal.bath.ac.uk/en/persons/guy-mccusker][Guy McCusker]] \\
 [[https://www.bath.ac.uk/departments/department-of-computer-science/][Department of Computer Science]] \\
 [[https://www.bath.ac.uk/][University of Bath]] \\
 Bath, BA2 7AY \\
@@ -14,7 +12,9 @@ United Kingdom
 
 Office: 1W4.54 \\
 Phone: +44 (0)1225 383578 \\
-Email: @@html:<a href="mailto:&#103;&#46;&#97;&#46;&#109;&#99;&#99;&#117;&#115;&#107;&#101;&#114;&#64;&#98;&#97;&#116;&#104;&#46;&#97;&#99;&#46;&#117;&#107;">&#103;&#46;&#97;&#46;&#109;&#99;&#99;&#117;&#115;&#107;&#101;&#114;&#64;&#98;&#97;&#116;&#104;&#46;&#97;&#99;&#46;&#117;&#107;</a>@@
+Email: @@html:<a href="mailto:&#103;&#46;&#97;&#46;&#109;&#99;&#99;&#117;&#115;&#107;&#101;&#114;&#64;&#98;&#97;&#116;&#104;&#46;&#97;&#99;&#46;&#117;&#107;">&#103;&#46;&#97;&#46;&#109;&#99;&#99;&#117;&#115;&#107;&#101;&#114;&#64;&#98;&#97;&#116;&#104;&#46;&#97;&#99;&#46;&#117;&#107;</a>@@ \\
+\\
+Visit [[https://researchportal.bath.ac.uk/en/persons/guy-mccusker][my official research profile]]
 
 * About me
 :PROPERTIES:

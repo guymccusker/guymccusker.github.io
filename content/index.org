@@ -1,5 +1,6 @@
 #+TITLE: Guy McCusker
 #+OPTIONS: toc:nil num:nil
+#+DESCRIPTION: Guy McCusker, Professor of Computer Science at the University of Bath, working on the semantics of programming languages: game semantics and relational models.
 
 * Contact
 :PROPERTIES:

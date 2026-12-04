@@ -22,7 +22,8 @@
 ;; published page lives at the top level of public/ (site-pages is
 ;; non-recursive). Nested pages would need these made depth-aware.
 (defconst site-html-head
-  "<link rel=\"stylesheet\" href=\"assets/css/style.css\">")
+  "<link rel=\"stylesheet\" href=\"assets/css/style.css\">
+<link rel=\"icon\" href=\"assets/img/favicon.svg\" type=\"image/svg+xml\">")
 
 (defconst site-nav-items
   '(("index.html" . "Home")

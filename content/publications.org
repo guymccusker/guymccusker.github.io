@@ -1,10 +1,12 @@
 #+TITLE: Publications
-#+OPTIONS: toc:nil num:nil
+#+OPTIONS: toc:nil num:nil ^:nil
 # This file is generated automatically by fetch_publications.py
 # from the Bath Research Portal RSS feed. Do not hand-edit; changes
 # will be overwritten on the next run.
 
-@@html:<p class="rss-link"><a href="https://researchportal.bath.ac.uk/en/persons/guy-mccusker/publications/?format=rss"><svg width="14" height="14" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M0 64C0 46.3 14.3 32 32 32c229.8 0 416 186.2 416 416c0 17.7-14.3 32-32 32s-32-14.3-32-32C384 253.6 226.4 96 32 96C14.3 96 0 81.7 0 64zM0 416a64 64 0 1 1 128 0A64 64 0 1 1 0 416zM0 192c0-17.7 14.3-32 32-32c123.7 0 224 100.3 224 224c0 17.7-14.3 32-32 32s-32-14.3-32-32c0-88.4-71.6-160-160-160c-17.7 0-32-14.3-32-32z"/></svg> Subscribe via RSS</a></p>@@
+#+BEGIN_EXPORT html
+<p class="rss-link"><a href="https://researchportal.bath.ac.uk/en/persons/guy-mccusker/publications/?format=rss"><svg width="14" height="14" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M0 64C0 46.3 14.3 32 32 32c229.8 0 416 186.2 416 416c0 17.7-14.3 32-32 32s-32-14.3-32-32C384 253.6 226.4 96 32 96C14.3 96 0 81.7 0 64zM0 416a64 64 0 1 1 128 0A64 64 0 1 1 0 416zM0 192c0-17.7 14.3-32 32-32c123.7 0 224 100.3 224 224c0 17.7-14.3 32-32 32s-32-14.3-32-32c0-88.4-71.6-160-160-160c-17.7 0-32-14.3-32-32z"/></svg> Subscribe via RSS</a></p>
+#+END_EXPORT
 
 * 2026
 :PROPERTIES:
@@ -27,14 +29,14 @@ Lancelot, A., Manzonetto, G., [[https://researchportal.bath.ac.uk/en/persons/guy
 :PROPERTIES:
 :HTML_CONTAINER_CLASS: pub-entry pub-book-chapter
 :END:
-[[https://researchportal.bath.ac.uk/en/persons/james-laird/][*Laird, J.*]] & [[https://researchportal.bath.ac.uk/en/persons/guy-mccusker/][*McCusker, G.*]], 2 Aug 2023. /Samson Abramsky on Logic and Structure in Computer Science and Beyond./ Palmigiano, A. & Sadrzadeh, M. (eds.). Cham, Switzerland: Springer, Cham, p. 251-292 42 p. (Outstanding Contributions to Logic; vol. 25).
+[[https://researchportal.bath.ac.uk/en/persons/james-laird/][Laird, J.]] & [[https://researchportal.bath.ac.uk/en/persons/guy-mccusker/][*McCusker, G.*]], 2 Aug 2023. /Samson Abramsky on Logic and Structure in Computer Science and Beyond./ Palmigiano, A. & Sadrzadeh, M. (eds.). Cham, Switzerland: Springer, Cham, p. 251-292 42 p. (Outstanding Contributions to Logic; vol. 25).
 # type: Chapter or section in a book/report/conference proceeding — Book chapter
 
 ** [[https://researchportal.bath.ac.uk/en/publications/the-functional-machine-calculus-ii-semantics/][The Functional Machine Calculus II: Semantics]]
 :PROPERTIES:
 :HTML_CONTAINER_CLASS: pub-entry pub-paper
 :END:
-Barrett, C., [[https://researchportal.bath.ac.uk/en/persons/willem-heijltjes/][*Heijltjes, W.*]] & [[https://researchportal.bath.ac.uk/en/persons/guy-mccusker/][*McCusker, G.*]], 3 Feb 2023. 18 p.
+Barrett, C., [[https://researchportal.bath.ac.uk/en/persons/willem-heijltjes/][Heijltjes, W.]] & [[https://researchportal.bath.ac.uk/en/persons/guy-mccusker/][*McCusker, G.*]], 3 Feb 2023. 18 p.
 # type: Contribution to conference — Paper
 
 * 2021
@@ -106,21 +108,21 @@ Anderson, G., [[https://researchportal.bath.ac.uk/en/persons/guy-mccusker/][*McC
 :PROPERTIES:
 :HTML_CONTAINER_CLASS: pub-entry pub-article
 :END:
-Churchill, M., [[https://researchportal.bath.ac.uk/en/persons/james-laird/][*Laird, J.*]] & [[https://researchportal.bath.ac.uk/en/persons/guy-mccusker/][*McCusker, G.*]], Nov 2013. In: Annals of Pure and Applied Logic. 164, 11, p. 1038-1078 41 p.
+Churchill, M., [[https://researchportal.bath.ac.uk/en/persons/james-laird/][Laird, J.]] & [[https://researchportal.bath.ac.uk/en/persons/guy-mccusker/][*McCusker, G.*]], Nov 2013. In: Annals of Pure and Applied Logic. 164, 11, p. 1038-1078 41 p.
 # type: Contribution to journal — Article
 
 ** [[https://researchportal.bath.ac.uk/en/publications/weighted-relational-models-of-typed-lambda-calculi/][Weighted relational models of typed Lambda-Calculi]]
 :PROPERTIES:
 :HTML_CONTAINER_CLASS: pub-entry pub-chapter-in-a-published-conference-proceeding
 :END:
-[[https://researchportal.bath.ac.uk/en/persons/james-laird/][*Laird, J. D.*]], Manzonetto, G., [[https://researchportal.bath.ac.uk/en/persons/guy-mccusker/][*Mccusker, G.*]] & Pagani, M., 1 Jun 2013. /2013 28th Annual IEEE/ACM Symposium on Logic in Computer Science (LICS)./ Los Alamitos, California: IEEE, p. 301-310 10 p. (Annual IEEE/ACM Symposium on Logic in Computer Science (LICS)).
+[[https://researchportal.bath.ac.uk/en/persons/james-laird/][Laird, J. D.]], Manzonetto, G., [[https://researchportal.bath.ac.uk/en/persons/guy-mccusker/][*Mccusker, G.*]] & Pagani, M., 1 Jun 2013. /2013 28th Annual IEEE/ACM Symposium on Logic in Computer Science (LICS)./ Los Alamitos, California: IEEE, p. 301-310 10 p. (Annual IEEE/ACM Symposium on Logic in Computer Science (LICS)).
 # type: Chapter or section in a book/report/conference proceeding — Chapter in a published conference proceeding
 
 ** [[https://researchportal.bath.ac.uk/en/publications/constructing-differential-categories-and-deconstructing-categorie/][Constructing differential categories and deconstructing categories of games]]
 :PROPERTIES:
 :HTML_CONTAINER_CLASS: pub-entry pub-article
 :END:
-[[https://researchportal.bath.ac.uk/en/persons/james-laird/][*Laird, J.*]], Manzonetto, G. & [[https://researchportal.bath.ac.uk/en/persons/guy-mccusker/][*McCusker, G.*]], Jan 2013. In: Information and Computation. 222, p. 247-264 18 p.
+[[https://researchportal.bath.ac.uk/en/persons/james-laird/][Laird, J.]], Manzonetto, G. & [[https://researchportal.bath.ac.uk/en/persons/guy-mccusker/][*McCusker, G.*]], Jan 2013. In: Information and Computation. 222, p. 247-264 18 p.
 # type: Contribution to journal — Article
 
 * 2012
@@ -144,7 +146,7 @@ Churchill, M., [[https://researchportal.bath.ac.uk/en/persons/james-laird/][*Lai
 :PROPERTIES:
 :HTML_CONTAINER_CLASS: pub-entry pub-book-chapter
 :END:
-[[https://researchportal.bath.ac.uk/en/persons/james-laird/][*Laird, J.*]], Manzonetto, G. & [[https://researchportal.bath.ac.uk/en/persons/guy-mccusker/][*McCusker, G.*]], 2011. /Automata, Languages and Programming - 38th International Colloquium, ICALP 2011, Proceedings./ Aceto, L., Henzinger, M. & Sgall, J. (eds.). Heidelberg, Germany: Springer, p. 186-197 12 p. (Lecture Notes in Computer Science; vol. 6756).
+[[https://researchportal.bath.ac.uk/en/persons/james-laird/][Laird, J.]], Manzonetto, G. & [[https://researchportal.bath.ac.uk/en/persons/guy-mccusker/][*McCusker, G.*]], 2011. /Automata, Languages and Programming - 38th International Colloquium, ICALP 2011, Proceedings./ Aceto, L., Henzinger, M. & Sgall, J. (eds.). Heidelberg, Germany: Springer, p. 186-197 12 p. (Lecture Notes in Computer Science; vol. 6756).
 # type: Chapter or section in a book/report/conference proceeding — Book chapter
 
 ** [[https://researchportal.bath.ac.uk/en/publications/coalgebraic-semantics-for-parallel-derivation-strategies-in-logic/][Coalgebraic semantics for parallel derivation strategies in logic programming]]
@@ -158,7 +160,7 @@ Komendantskaya, E., [[https://researchportal.bath.ac.uk/en/persons/guy-mccusker/
 :PROPERTIES:
 :HTML_CONTAINER_CLASS: pub-entry pub-chapter-in-a-published-conference-proceeding
 :END:
-Churchill, M., [[https://researchportal.bath.ac.uk/en/persons/james-laird/][*Laird, J.*]] & [[https://researchportal.bath.ac.uk/en/persons/guy-mccusker/][*McCusker, G.*]], 2011. /26th Annual IEEE Symposium on Logic in Computer Science (LICS) 2011./ IEEE, p. 65-74 10 p. (Annual Symposium on Logic in Computer Science).
+Churchill, M., [[https://researchportal.bath.ac.uk/en/persons/james-laird/][Laird, J.]] & [[https://researchportal.bath.ac.uk/en/persons/guy-mccusker/][*McCusker, G.*]], 2011. /26th Annual IEEE Symposium on Logic in Computer Science (LICS) 2011./ IEEE, p. 65-74 10 p. (Annual Symposium on Logic in Computer Science).
 # type: Chapter or section in a book/report/conference proceeding — Chapter in a published conference proceeding
 
 * 2010
@@ -211,19 +213,19 @@ Calderon, A. C. & [[https://researchportal.bath.ac.uk/en/persons/guy-mccusker/][
 :HTML_CONTAINER_CLASS: pub-year
 :END:
 
-** [[https://researchportal.bath.ac.uk/en/publications/categorical-semantics-of-syntactic-control-of-interference-revisi/][Categorical semantics of Syntactic Control of Interference Revisited, Revisited]]
-:PROPERTIES:
-:HTML_CONTAINER_CLASS: pub-entry pub-article
-:END:
-[[https://researchportal.bath.ac.uk/en/persons/guy-mccusker/][*McCusker, G.*]], 2007. In: London Mathematical Society Journal of Computation and Mathematics. 10, p. 176-206 31 p.
-# type: Contribution to journal — Article
-
 ** [[https://researchportal.bath.ac.uk/en/publications/a-games-model-of-bunched-implications/][A games model of bunched implications]]
 :PROPERTIES:
 :HTML_CONTAINER_CLASS: pub-entry pub-book-chapter
 :END:
 [[https://researchportal.bath.ac.uk/en/persons/guy-mccusker/][*McCusker, G.*]] & Pym, D., 2007. /Computer Science Logic: Proceedings of 21st International Workshop, CSL 2007, 16th Annual Conference of the EACSL, Lausanne, Switzerland, September 11-15, 2007. Proceedings./ Duparc, J. & Henzinger, T. A. (eds.). Berlin, Germany: Springer, Vol. 4646. p. 573-588 16 p. (Lecture Notes in Computer Science).
 # type: Chapter or section in a book/report/conference proceeding — Book chapter
+
+** [[https://researchportal.bath.ac.uk/en/publications/categorical-semantics-of-syntactic-control-of-interference-revisi/][Categorical semantics of Syntactic Control of Interference Revisited, Revisited]]
+:PROPERTIES:
+:HTML_CONTAINER_CLASS: pub-entry pub-article
+:END:
+[[https://researchportal.bath.ac.uk/en/persons/guy-mccusker/][*McCusker, G.*]], 2007. In: London Mathematical Society Journal of Computation and Mathematics. 10, p. 176-206 31 p.
+# type: Contribution to journal — Article
 
 * 2004
 :PROPERTIES:

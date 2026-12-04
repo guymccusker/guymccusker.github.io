@@ -39,13 +39,21 @@ jobs:
 
       - name: Refresh publications list from Research Portal
         run: |
-          python3 scripts/fetch_publications.py \
+          if python3 scripts/fetch_publications.py \
             --feed-url "https://researchportal.bath.ac.uk/en/persons/guy-mccusker/publications/?format=rss" \
-            --out content/publications.org \
-            --highlight-name McCusker
+            --out content/publications.org.tmp \
+            --highlight-name McCusker && [ -s content/publications.org.tmp ]; then
+            mv content/publications.org.tmp content/publications.org
+          else
+            rm -f content/publications.org.tmp
+            echo "::warning::Failed to refresh publications from Research Portal; using checked-in content/publications.org"
+          fi
 
       - name: Build site with org-publish
         run: emacs --batch -l publish.el --eval '(org-publish "site" t)'
+
+      - name: Validate built site
+        run: python3 scripts/check_site.py public
 
       - name: Upload build artifact
         uses: actions/upload-pages-artifact@v5

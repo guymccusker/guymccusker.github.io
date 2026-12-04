@@ -49,6 +49,8 @@ def parse_items(xml_text):
     """Parse the RSS XML text into a list of raw item dicts."""
     root = ET.fromstring(xml_text)
     channel = root.find("channel")
+    if channel is None:
+        raise ValueError("RSS XML does not contain a <channel> element")
     items = []
     for item in channel.findall("item"):
         title = (item.findtext("title") or "").strip()
@@ -93,9 +95,20 @@ def sort_key(dc_date, fallback_pub_date):
     return datetime.min
 
 
+_ORG_EMPH_OPEN = re.compile(r"(^|[\s('\"-])([*/_=~+])(?=\S)")
+_ORG_EMPH_CLOSE = re.compile(r"(?<=\S)([*/_=~+])(?=$|[\s.,;:!?)'\"-])")
+
+
 def org_escape(text):
     """Escape characters that are structurally meaningful in org syntax."""
-    return text.replace("[", "(").replace("]", ")")
+    text = text.replace("[", "@@html:&#91;@@").replace("]", "@@html:&#93;@@")
+    text = _ORG_EMPH_OPEN.sub(
+        lambda m: f"{m.group(1)}@@html:&#{ord(m.group(2))};@@", text
+    )
+    text = _ORG_EMPH_CLOSE.sub(
+        lambda m: f"@@html:&#{ord(m.group(1))};@@", text
+    )
+    return text
 
 
 def _tidy(text):
@@ -104,7 +117,24 @@ def _tidy(text):
     return text.strip(" ,")
 
 
-def extract_authors_and_venue(description_html, title):
+def _matches_highlight(text, highlight_name):
+    if not highlight_name:
+        return False
+    return bool(re.search(rf"\b{re.escape(highlight_name)}\b", text, re.IGNORECASE))
+
+
+def _highlight_plain_authors(text, highlight_name):
+    escaped = org_escape(text)
+    if not highlight_name:
+        return escaped
+    pattern = re.compile(
+        rf"\b{re.escape(highlight_name)}(?:,\s*(?:[A-Z]\.\s*)+)?",
+        re.IGNORECASE,
+    )
+    return pattern.sub(lambda m: f"*{m.group(0).rstrip()}*", escaped)
+
+
+def extract_authors_and_venue(description_html, title, highlight_name=""):
     """
     Parse the Pure-generated citation blob embedded in <description>.
 
@@ -128,14 +158,20 @@ def extract_authors_and_venue(description_html, title):
     node = h3.next_sibling if h3 else container.contents[0]
     while node is not None and node is not date_span:
         if getattr(node, "name", None) == "a" and "person" in (node.get("class") or []):
-            name = org_escape(node.get_text(strip=True))
+            raw_name = node.get_text(strip=True)
+            name = org_escape(raw_name)
+            label = f"*{name}*" if _matches_highlight(raw_name, highlight_name) else name
             href = node.get("href", "")
-            author_parts.append(f"[[{href}][*{name}*]]" if href else f"*{name}*")
+            author_parts.append(f"[[{href}][{label}]]" if href else label)
         elif getattr(node, "name", None) == "a":
-            author_parts.append(org_escape(node.get_text(strip=True)))
+            raw_name = node.get_text(strip=True)
+            name = org_escape(raw_name)
+            author_parts.append(
+                f"*{name}*" if _matches_highlight(raw_name, highlight_name) else name
+            )
         else:
             text = str(node) if isinstance(node, str) else node.get_text()
-            author_parts.append(org_escape(text))
+            author_parts.append(_highlight_plain_authors(text, highlight_name))
         node = node.next_sibling
     authors_org = _tidy("".join(author_parts))
 
@@ -187,7 +223,7 @@ def build_org(items, highlight_name, title_heading="Publications", feed_link=Non
     parsed = []
     for it in items:
         authors, date_text, venue, type_label = extract_authors_and_venue(
-            it["description_html"], it["title"]
+            it["description_html"], it["title"], highlight_name=highlight_name
         )
         if not date_text:
             date_text = it["dc_date"] or it["pub_date"]
@@ -214,17 +250,20 @@ def build_org(items, highlight_name, title_heading="Publications", feed_link=Non
 
     lines = []
     lines.append(f"#+TITLE: {title_heading}")
-    lines.append("#+OPTIONS: toc:nil num:nil")
+    lines.append("#+OPTIONS: toc:nil num:nil ^:nil")
     lines.append("# This file is generated automatically by fetch_publications.py")
     lines.append("# from the Bath Research Portal RSS feed. Do not hand-edit; changes")
     lines.append("# will be overwritten on the next run.")
     lines.append("")
 
     if feed_link:
+        escaped_feed_link = html.escape(feed_link, quote=True)
+        lines.append("#+BEGIN_EXPORT html")
         lines.append(
-            f'@@html:<p class="rss-link"><a href="{feed_link}">{RSS_ICON_SVG} '
-            'Subscribe via RSS</a></p>@@'
+            f'<p class="rss-link"><a href="{escaped_feed_link}">{RSS_ICON_SVG} '
+            "Subscribe via RSS</a></p>"
         )
+        lines.append("#+END_EXPORT")
         lines.append("")
 
     for year in sorted(by_year.keys(), reverse=True):
@@ -235,12 +274,13 @@ def build_org(items, highlight_name, title_heading="Publications", feed_link=Non
         lines.append("")
         for p in by_year[year]:
             lines.append(f"** [[{p['link']}][{org_escape(p['title'])}]]")
-            lines.append(":PROPERTIES:")
             if p["type_label"]:
                 specific = p["type_label"].split(" — ")[-1]
                 slug = re.sub(r"[^a-z]+", "-", specific.lower()).strip("-")
-                lines.append(f":HTML_CONTAINER_CLASS: pub-entry pub-{slug}")
-            lines.append(":END:")
+                if slug:
+                    lines.append(":PROPERTIES:")
+                    lines.append(f":HTML_CONTAINER_CLASS: pub-entry pub-{slug}")
+                    lines.append(":END:")
 
             citation_bits = []
             if p["authors"]:

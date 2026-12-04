@@ -18,16 +18,65 @@
       org-export-time-stamp-file nil
       make-backup-files nil)
 
-(defconst site-html-head
-  "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">
-<link rel=\"stylesheet\" href=\"assets/css/style.css\">")
+(defun site/root-prefix (plist filename)
+  "Return the relative path prefix from FILENAME's directory to `:base-directory'."
+  (let* ((base (file-name-as-directory
+                (expand-file-name (plist-get plist :base-directory))))
+         (dir (file-name-directory (expand-file-name filename)))
+         (rel (file-relative-name base dir)))
+    (if (member rel '("." "./"))
+        ""
+      (file-name-as-directory rel))))
 
-(defun site/preamble (_plist)
+(defun site/html-head (prefix)
+  "Return page head tags using relative PREFIX."
+  (format "<link rel=\"stylesheet\" href=\"%sassets/css/style.css\">" prefix))
+
+(defconst site-nav-items
+  '(("index.html" . "Home")
+    ("publications.html" . "Publications"))
+  "Top-level navigation links as (TARGET-HTML . LABEL) pairs.")
+
+(defun site/current-page (plist filename)
+  "Return FILENAME's published HTML path relative to `:base-directory'."
+  (let* ((base (file-name-as-directory
+                (expand-file-name (plist-get plist :base-directory))))
+         (rel (file-relative-name (expand-file-name filename) base)))
+    (concat (file-name-sans-extension rel) ".html")))
+
+(defun site/nav-html (prefix &optional current-page)
+  "Return site-wide navigation bar HTML using relative PREFIX.
+When CURRENT-PAGE matches a link target, mark it with aria-current=\"page\"."
+  (let ((links
+         (mapconcat
+          (lambda (item)
+            (let* ((target (car item))
+                   (label (cdr item))
+                   (current-attr (if (and current-page (string= target current-page))
+                                     " aria-current=\"page\""
+                                   "")))
+              (format "  <a href=\"%s%s\"%s>%s</a>"
+                      prefix target current-attr label)))
+          site-nav-items
+          "\n")))
+    (format "<nav class=\"site-nav\">\n%s\n</nav>" links)))
+
+(defun site/preamble (plist)
   "Simple site-wide navigation bar."
-  "<nav class=\"site-nav\">
-  <a href=\"index.html\">Home</a>
-  <a href=\"publications.html\">Publications</a>
-</nav>")
+  (let ((input (plist-get plist :input-file)))
+    (if input
+        (site/nav-html (site/root-prefix plist input)
+                       (site/current-page plist input))
+      (site/nav-html ""))))
+
+(defun site/publish-page (plist filename pub-dir)
+  "Publish an Org page with depth-aware stylesheet and navigation paths."
+  (let* ((prefix (site/root-prefix plist filename))
+         (current (site/current-page plist filename))
+         (page-plist (append (list :html-head (site/html-head prefix)
+                                   :html-preamble (site/nav-html prefix current))
+                             plist)))
+    (org-html-publish-to-html page-plist filename pub-dir)))
 
 (defun site/postamble (_plist)
   "<p>Guy McCusker, Department of Computer Science, University of Bath.</p>")
@@ -37,16 +86,16 @@
          :base-directory "content"
          :base-extension "org"
          :publishing-directory "public"
-         :publishing-function org-html-publish-to-html
+         :publishing-function site/publish-page
          ;; Real pages live flat in content/; #+INCLUDE fragments live one
          ;; level down in content/inc/. Keeping this non-recursive means
          ;; new fragment files never need to be added to an exclude list —
          ;; they're just invisible to the publisher by construction.
          :recursive nil
+         :html-doctype "html5"
+         :html-html5-fancy t
          :html-head-include-default-style nil
          :html-head-include-scripts nil
-         :html-head ,site-html-head
-         :html-preamble site/preamble
          :html-postamble site/postamble
          :section-numbers nil
          :with-toc nil)
@@ -60,7 +109,8 @@
 
         ("site-talks"
          :base-directory "talks"
-         :base-extension "html\\|css\\|js\\|png\\|jpe?g\\|gif\\|svg\\|pdf\\|org\\|txt\\|json"
+         :base-extension "html\\|css\\|js\\|png\\|jpe?g\\|gif\\|svg\\|pdf\\|woff2?\\|ttf\\|eot"
+         :exclude "reveal\\.js/\\(test\\|examples\\|\\.github\\|js\\|css\\)/\\|reveal\\.js/\\(gulpfile\\.js\\|demo\\.html\\|index\\.html\\)\\|lecture-preamble-light\\.html$"
          :publishing-directory "public/talks"
          :publishing-function org-publish-attachment
          :recursive t)

@@ -30,10 +30,10 @@ body {
   --content-width: var(--max-width);
 }
 
-/* the homepage has a .masthead section and gets extra room for the
+/* the homepage has a .contact sidebar and gets extra room for the
    two-column layout below; other pages (e.g. publications) stay narrower
    for comfortable reading */
-body:has(.masthead) { --content-width: var(--max-width-wide); }
+body:has(.contact) { --content-width: var(--max-width-wide); }
 
 #content,
 #preamble,
@@ -60,6 +60,11 @@ body:has(.masthead) { --content-width: var(--max-width-wide); }
   border-bottom: none;
 }
 
+.site-nav a[aria-current="page"] {
+  color: var(--ink);
+  font-weight: 600;
+}
+
 .site-nav a:hover { color: var(--accent); }
 #postamble {
   padding: 3rem 0 4rem;
@@ -77,22 +82,15 @@ h1, h2, h3, h4 {
   color: var(--ink);
 }
 
-/* org exports a top-level "* Heading" as <h2> (h1 is reserved for the
-   document #+TITLE, which we suppress on the index page). */
-.masthead h2 {
+h1.title {
   font-size: 2rem;
-  margin: 0 0 0.25rem;
+  margin: 0 0 1.25rem;
   letter-spacing: -0.01em;
-  text-transform: none;
-  color: var(--ink);
-  border-bottom: none;
-  padding-bottom: 0;
 }
 
-.masthead p {
+#content:has(.contact) > h1.title,
+#content:has(.contact) > header h1.title {
   margin: 0 0 2rem;
-  color: var(--ink-soft);
-  font-size: 1.05rem;
 }
 
 h2 {
@@ -134,46 +132,43 @@ hr {
 }
 
 /* -- homepage two-column layout --------------------------------------------
-   Scoped with :has() so publications.html (no .masthead) keeps the plain
-   single-column flow. Contact runs as a sidebar alongside News/Research/
-   Teaching instead of sitting across the top of the page. */
+   Scoped with :has(.contact) so publications.html keeps the plain
+   single-column flow. Contact floats left as a sidebar while all other
+   top-level sections automatically stack in the main column, so adding new
+   sections to index.org requires no CSS changes. */
 
-#content:has(.masthead) {
-  display: grid;
-  grid-template-columns: 14rem 1fr;
-  column-gap: 2.5rem;
-  row-gap: 1.75rem;
-  grid-template-areas:
-    "masthead masthead"
-    "sidebar  about"
-    "sidebar  news"
-    "sidebar  research"
-    "sidebar  teaching";
+#content:has(.contact) {
+  display: flow-root;
 }
 
-#content:has(.masthead) .masthead { grid-area: masthead; }
-#content:has(.masthead) .contact { grid-area: sidebar; }
-#content:has(.masthead) .about { grid-area: about; }
-#content:has(.masthead) .news { grid-area: news; }
-#content:has(.masthead) .research { grid-area: research; }
-#content:has(.masthead) .teaching { grid-area: teaching; }
+#content:has(.contact) .contact {
+  float: left;
+  width: 14rem;
+}
 
-/* Each grid cell's own h2 is the first thing in it, so the section-spacing
-   top margin (set below in the generic h2 rule) would otherwise push
-   "News" down relative to "Contact" since Contact's is reset separately.
-   Zero it everywhere here; row-gap on the grid handles spacing instead. */
-#content:has(.masthead) > div > h2 { margin-top: 0; }
+#content:has(.contact) > div:not(.contact) {
+  margin-left: 16.5rem;
+  margin-bottom: 1.75rem;
+}
+
+#content:has(.contact) > div:not(.contact):last-child {
+  margin-bottom: 0;
+}
+
+/* Each section's own h2 is the first thing in it, so zero the generic
+   h2 top margin here so Contact and About align at the top and section
+   spacing stays uniform. */
+#content:has(.contact) > div > h2 { margin-top: 0; }
 
 @media (max-width: 720px) {
-  #content:has(.masthead) {
-    grid-template-columns: 1fr;
-    grid-template-areas:
-      "masthead"
-      "sidebar"
-      "about"
-      "news"
-      "research"
-      "teaching";
+  #content:has(.contact) .contact {
+    float: none;
+    width: auto;
+    margin-bottom: 1.75rem;
+  }
+
+  #content:has(.contact) > div:not(.contact) {
+    margin-left: 0;
   }
 }
 
@@ -256,5 +251,5 @@ hr {
 
 @media (max-width: 600px) {
   body { font-size: 16px; }
-  .masthead h2 { font-size: 1.6rem; }
+  h1.title { font-size: 1.6rem; }
 }

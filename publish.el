@@ -18,65 +18,31 @@
       org-export-time-stamp-file nil
       make-backup-files nil)
 
-(defun site/root-prefix (plist filename)
-  "Return the relative path prefix from FILENAME's directory to `:base-directory'."
-  (let* ((base (file-name-as-directory
-                (expand-file-name (plist-get plist :base-directory))))
-         (dir (file-name-directory (expand-file-name filename)))
-         (rel (file-relative-name base dir)))
-    (if (member rel '("." "./"))
-        ""
-      (file-name-as-directory rel))))
-
-(defun site/html-head (prefix)
-  "Return page head tags using relative PREFIX."
-  (format "<link rel=\"stylesheet\" href=\"%sassets/css/style.css\">" prefix))
+;; Paths are flat relative ("assets/...", "index.html") because every
+;; published page lives at the top level of public/ (site-pages is
+;; non-recursive). Nested pages would need these made depth-aware.
+(defconst site-html-head
+  "<link rel=\"stylesheet\" href=\"assets/css/style.css\">")
 
 (defconst site-nav-items
   '(("index.html" . "Home")
     ("publications.html" . "Publications"))
   "Top-level navigation links as (TARGET-HTML . LABEL) pairs.")
 
-(defun site/current-page (plist filename)
-  "Return FILENAME's published HTML path relative to `:base-directory'."
-  (let* ((base (file-name-as-directory
-                (expand-file-name (plist-get plist :base-directory))))
-         (rel (file-relative-name (expand-file-name filename) base)))
-    (concat (file-name-sans-extension rel) ".html")))
-
-(defun site/nav-html (prefix &optional current-page)
-  "Return site-wide navigation bar HTML using relative PREFIX.
-When CURRENT-PAGE matches a link target, mark it with aria-current=\"page\"."
-  (let ((links
-         (mapconcat
-          (lambda (item)
-            (let* ((target (car item))
-                   (label (cdr item))
-                   (current-attr (if (and current-page (string= target current-page))
-                                     " aria-current=\"page\""
-                                   "")))
-              (format "  <a href=\"%s%s\"%s>%s</a>"
-                      prefix target current-attr label)))
-          site-nav-items
-          "\n")))
-    (format "<nav class=\"site-nav\">\n%s\n</nav>" links)))
-
-(defun site/preamble (plist)
-  "Simple site-wide navigation bar."
-  (let ((input (plist-get plist :input-file)))
-    (if input
-        (site/nav-html (site/root-prefix plist input)
-                       (site/current-page plist input))
-      (site/nav-html ""))))
-
-(defun site/publish-page (plist filename pub-dir)
-  "Publish an Org page with depth-aware stylesheet and navigation paths."
-  (let* ((prefix (site/root-prefix plist filename))
-         (current (site/current-page plist filename))
-         (page-plist (append (list :html-head (site/html-head prefix)
-                                   :html-preamble (site/nav-html prefix current))
-                             plist)))
-    (org-html-publish-to-html page-plist filename pub-dir)))
+(defun site/preamble (info)
+  "Site-wide navigation bar, marking the current page with aria-current."
+  (let ((current (concat (file-name-base (or (plist-get info :input-file) ""))
+                         ".html")))
+    (concat "<nav class=\"site-nav\">\n"
+            (mapconcat
+             (lambda (item)
+               (format "  <a href=\"%s\"%s>%s</a>"
+                       (car item)
+                       (if (string= (car item) current) " aria-current=\"page\"" "")
+                       (cdr item)))
+             site-nav-items
+             "\n")
+            "\n</nav>")))
 
 (defun site/postamble (_plist)
   "<p>Guy McCusker, Department of Computer Science, University of Bath.</p>")
@@ -86,7 +52,7 @@ When CURRENT-PAGE matches a link target, mark it with aria-current=\"page\"."
          :base-directory "content"
          :base-extension "org"
          :publishing-directory "public"
-         :publishing-function site/publish-page
+         :publishing-function org-html-publish-to-html
          ;; Real pages live flat in content/; #+INCLUDE fragments live one
          ;; level down in content/inc/. Keeping this non-recursive means
          ;; new fragment files never need to be added to an exclude list —
@@ -96,6 +62,8 @@ When CURRENT-PAGE matches a link target, mark it with aria-current=\"page\"."
          :html-html5-fancy t
          :html-head-include-default-style nil
          :html-head-include-scripts nil
+         :html-head ,site-html-head
+         :html-preamble site/preamble
          :html-postamble site/postamble
          :section-numbers nil
          :with-toc nil)
